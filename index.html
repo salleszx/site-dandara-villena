@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121212">
+<title>Dandara Villena agendamento</title>
+<meta name="claude:search" content="Site de página única de uma enfermeira esteta em Brasília, com foto profissional em destaque, lista de procedimentos, seção sobre e um agendador onde a cliente escolhe procedimento, dia e horário; o pedido sai como mensagem de WhatsApp já preenchida. Visual editorial em grafite e cinza claro, títulos serifados e detalhes em vinho, pensado para celular.">
+<meta name="description" content="Dra. Dandara Villena, enfermeira esteta em Brasília. Botox, preenchimento labial, rinomodelação, mento, PEIM e limpeza de pele. Agende pelo site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f2f0,#0e0e0e);
+--card:light-dark(#ffffff,#1a1a1a);
+--ink:light-dark(#141414,#f2f1ef);
+--sec:light-dark(#66625e,#a3a09c);
+--line:light-dark(#dedbd7,#2e2d2b);
+--fill:light-dark(#e9e7e4,#242322);
+--wine:light-dark(#7d1a2c,#e07b8c);
+--dark:#121212;--ondark:#f2f1ef;--ondark2:#b9b5b0;
+--sel:light-dark(#141414,#f2f1ef);--onsel:light-dark(#fff,#141414);
+--todo:light-dark(#9a5200,#ffb35c);
+--bar:light-dark(rgba(243,242,240,.86),rgba(14,14,14,.86))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3,.serif{font-family:"Instrument Serif",Georgia,"Times New Roman",serif;font-weight:400;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(46px,8vw,84px);line-height:.98}
+h2{font-size:clamp(38px,5.5vw,60px);line-height:1}
+h1 em,h2 em{font-style:italic}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(20px,4vw)}
+section{padding:clamp(64px,9vw,120px) 0}
+.kicker{font-size:13px;font-weight:500;color:var(--sec);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:24px;height:1px;background:currentColor}
+.lead{color:var(--sec);font-size:17px;max-width:34em;margin-top:16px}
+.todo{color:var(--todo);border-bottom:1px dashed currentColor}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;background:var(--sel);color:var(--onsel);font-weight:500;font-size:16px;text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn.light{background:var(--ondark);color:var(--dark)}
+.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+
+/* topo */
+nav{position:fixed;top:0;left:0;right:0;z-index:20;padding-top:env(safe-area-inset-top,0px);color:var(--ondark);transition:background .25s,color .25s}
+nav.solid{background:var(--bar);color:var(--ink);-webkit-backdrop-filter:saturate(160%) blur(18px);backdrop-filter:saturate(160%) blur(18px);box-shadow:0 .5px 0 var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{text-decoration:none;font-family:"Instrument Serif",Georgia,serif;font-size:24px;line-height:1}
+.links{display:flex;gap:28px;align-items:center;font-size:14px}
+.links a{text-decoration:none}
+.links .btn{min-height:38px;padding:0 18px;font-size:14px;background:var(--ondark);color:var(--dark)}
+nav.solid .links .btn{background:var(--sel);color:var(--onsel)}
+nav:not(.solid){background:linear-gradient(180deg,rgba(0,0,0,.45),transparent)}
+@media(max-width:760px){.links a:not(.btn){display:none}}
+
+/* abertura */
+.hero{background:var(--dark);color:var(--ondark);padding:0;position:relative;overflow:hidden}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr);min-height:min(100svh,980px)}
+.hero figure{margin:0;position:relative;height:min(72svh,680px)}
+.hero figure img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.hero figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,18,18,.35) 0%,transparent 22%,transparent 50%,var(--dark) 100%)}
+.hero .txt{position:relative;margin-top:-30svh;padding:0 max(20px,4vw) 48px;z-index:2}
+.hero .lead{color:var(--ondark2)}
+.hero .kicker{color:var(--ondark2)}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+@media(min-width:900px){
+ .hero .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+ .hero figure{order:2;height:auto;min-height:100%}
+ .hero figure::after{background:linear-gradient(90deg,var(--dark) 0%,transparent 30%)}
+ .hero .txt{margin:0;align-self:center;padding:120px 0 80px max(20px,calc((100vw - 1160px)/2 + 4vw))}
+}
+.trust{background:var(--dark);color:var(--ondark2);border-top:1px solid #2a2a2a;font-size:14px}
+.trust .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;padding-block:20px}
+.trust b{color:var(--ondark);font-weight:500}
+
+/* procedimentos */
+.list{margin-top:44px;border-top:1px solid var(--line)}
+.item{border-bottom:1px solid var(--line)}
+.item summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:center;padding:22px 0;cursor:pointer}
+.item summary::-webkit-details-marker{display:none}
+.item h3{font-size:clamp(28px,4vw,40px);line-height:1.05}
+.item .area{font-size:14px;color:var(--sec);grid-column:1}
+.item .pm{grid-row:1/3;grid-column:2;width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);position:relative}
+.item .pm::before,.item .pm::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--ink);transform:translate(-50%,-50%);transition:transform .2s}
+.item .pm::after{transform:translate(-50%,-50%) rotate(90deg)}
+.item[open] .pm::after{transform:translate(-50%,-50%) rotate(0)}
+.item .body{padding:0 0 26px;display:grid;gap:16px;max-width:40em}
+.item .body p{color:var(--sec)}
+.item .row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:14px}
+.item .row button{border:0;background:none;padding:0;min-height:44px;font-weight:500;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+
+/* sobre */
+.about{background:var(--card)}
+.about .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;align-items:center}
+@media(min-width:900px){.about .grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:80px}}
+.about figure{margin:0;border-radius:4px;overflow:hidden;aspect-ratio:4/5;background:#c3c3c3}
+.about figure img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.quote{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:clamp(26px,3.4vw,36px);line-height:1.15;margin:26px 0 0;padding-left:20px;border-left:1px solid var(--wine)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:0;margin-top:34px;border-top:1px solid var(--line)}
+.facts div{padding:16px 16px 0 0;font-size:14px;color:var(--sec)}
+.facts b{display:block;color:var(--ink);font-weight:500;font-size:15px;margin-bottom:2px}
+
+/* agendamento */
+.book .head{display:grid;gap:8px;margin-bottom:36px}
+.panel{background:var(--card);border-radius:20px;padding:clamp(18px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr);gap:30px}
+@media(min-width:900px){.panel{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px}}
+.step>p{font-size:13px;font-weight:500;color:var(--sec);margin-bottom:12px;display:flex;justify-content:space-between;gap:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.o{min-height:44px;padding:0 18px;border-radius:999px;border:0;box-shadow:inset 0 0 0 1px var(--line);background:transparent;cursor:pointer;font-size:15px;font-weight:500}
+.o:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.o[aria-pressed=true]{background:var(--sel);color:var(--onsel);box-shadow:none}
+.dates{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.dates::-webkit-scrollbar{display:none}
+.d{flex:none;scroll-snap-align:start;width:58px;height:74px;border-radius:16px;border:0;box-shadow:inset 0 0 0 1px var(--line);background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer}
+.d small{font-size:12px;color:var(--sec)}
+.d b{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:26px;line-height:1}
+.d:disabled{opacity:.3;cursor:default;box-shadow:none}
+.d[aria-pressed=true]{background:var(--sel);color:var(--onsel);box-shadow:none}
+.d[aria-pressed=true] small{color:inherit;opacity:.7}
+.times{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:360px){.times{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.times .o{padding:0;font-variant-numeric:tabular-nums}
+.muted{color:var(--sec);font-size:14px}
+.f{display:grid;gap:10px}
+.f input{width:100%;height:52px;border-radius:14px;border:0;box-shadow:inset 0 0 0 1px var(--line);background:transparent;padding:0 16px;font:16px Inter,system-ui,sans-serif;color:var(--ink)}
+.f input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.f input::placeholder{color:var(--sec)}
+
+/* depoimentos */
+.scroller{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:40px;padding-bottom:4px}
+.scroller::-webkit-scrollbar{display:none}
+.t{flex:0 0 min(84%,360px);scroll-snap-align:start;background:var(--card);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:18px;min-height:220px}
+.t p{font-family:"Instrument Serif",Georgia,serif;font-size:24px;line-height:1.2;flex:1}
+.t span{font-size:14px;color:var(--sec)}
+
+/* faq */
+.faq{margin-top:36px;border-top:1px solid var(--line);max-width:820px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:500;font-size:17px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:16px;font-size:24px;font-weight:300;color:var(--sec)}
+.faq details[open] summary::after{content:"–"}
+.faq p{padding:0 0 22px;color:var(--sec);max-width:40em}
+
+/* contato */
+.contact{background:var(--dark);color:var(--ondark)}
+.contact .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+@media(min-width:900px){.contact .grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:end}}
+.contact .lead{color:var(--ondark2)}
+.contact dl{margin:0;display:grid;gap:0;border-top:1px solid #2e2e2e}
+.contact dl div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #2e2e2e;font-size:15px}
+.contact dt{color:var(--ondark2)}
+.contact dd{margin:0;text-align:right}
+.contact .todo{color:#ffb35c}
+footer{background:var(--dark);color:var(--ondark2);font-size:13px;padding:0 0 28px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #2e2e2e;padding-top:22px}
+
+/* barra fixa */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bar);-webkit-backdrop-filter:saturate(160%) blur(18px);backdrop-filter:saturate(160%) blur(18px);box-shadow:0 -.5px 0 var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px))}
+.dock .wrap{display:flex;align-items:center;gap:14px;max-width:760px}
+.dock .s{flex:1;font-size:13px;line-height:1.35;color:var(--sec)}
+.dock .s b{display:block;color:var(--ink);font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock .btn{min-height:48px;padding:0 22px;flex:none}
+.dock .btn.wa{background:#1b7f47;color:#fff}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio">Dandara Villena</a>
+    <div class="links">
+      <a href="#procedimentos">Procedimentos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+      <a class="btn" href="#agendar"><span>Agendar</span></a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="grid">
+    <figure><img src="img/dandara-1.jpg" alt="Dra. Dandara Villena de blazer azul-marinho, em estúdio" fetchpriority="high"></figure>
+    <div class="txt">
+      <p class="kicker">Enfermeira esteta · Brasília</p>
+      <h1>Sua beleza,<br><em>com naturalidade.</em></h1>
+      <p class="lead">Botox, preenchimento labial, rinomodelação e cuidados com a pele. Avaliação individual e resultado que respeita os seus traços.</p>
+      <div class="acts">
+        <a class="btn light" href="#agendar">Agendar avaliação</a>
+        <a class="btn line" href="#procedimentos">Procedimentos</a>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="trust">
+  <div class="wrap">
+    <span><b>Dra. Dandara Villena</b></span>
+    <span>COREN-DF <span class="todo">a preencher</span></span>
+    <span>Atendimento individual</span>
+    <span>Brasília, DF</span>
+  </div>
+</div>
+
+<section id="procedimentos">
+  <div class="wrap">
+    <p class="kicker">Procedimentos</p>
+    <h2>Cada rosto pede <em>um plano.</em></h2>
+    <p class="lead">Todo tratamento começa por uma avaliação. Toque num procedimento para saber mais.</p>
+    <div class="list" id="list"></div>
+  </div>
+</section>
+
+<section class="about" id="sobre">
+  <div class="wrap grid">
+    <figure><img src="img/dandara-2.jpg" alt="Dra. Dandara Villena em retrato profissional" loading="lazy"></figure>
+    <div>
+      <p class="kicker">Quem cuida de você</p>
+      <h2>Dra. Dandara <em>Villena</em></h2>
+      <p class="lead">Enfermeira esteta em Brasília, com atendimento em estética facial e corporal. O foco é realçar o que já é seu, com técnica e segurança.</p>
+      <p class="lead"><span class="todo">Espaço para 2 ou 3 frases da Dandara sobre formação e experiência.</span></p>
+      <p class="quote">“Realçando sua beleza com segurança e naturalidade.”</p>
+      <div class="facts">
+        <div><b>Registro</b>COREN-DF <span class="todo">nº</span></div>
+        <div><b>Formação</b><span class="todo">a preencher</span></div>
+        <div><b>Atendimento</b>Brasília, <span class="todo">bairro</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="agendar">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Agendamento</p>
+      <h2>Reserve seu <em>horário.</em></h2>
+      <p class="lead">Escolha o procedimento, o dia e o horário. Seu pedido chega no WhatsApp da Dandara, que confirma com você.</p>
+    </div>
+    <div class="panel">
+      <div style="display:grid;gap:30px">
+        <div class="step"><p>Procedimento</p><div class="opts" id="svcs"></div></div>
+        <div class="f step"><p>Seus dados</p>
+          <input id="nome" autocomplete="name" placeholder="Seu nome" aria-label="Seu nome">
+          <input id="obs" placeholder="Observação (opcional)" aria-label="Observação">
+        </div>
+      </div>
+      <div style="display:grid;gap:30px;align-content:start">
+        <div class="step"><p><span id="mes">Dia</span><span>arraste para ver mais</span></p><div class="dates" id="dates"></div></div>
+        <div class="step"><p>Horário</p><div id="times"></div><p class="muted" style="margin-top:12px">Horários de exemplo, a ajustar à agenda real.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contato">
+  <div class="wrap grid">
+    <div>
+      <p class="kicker" style="color:var(--ondark2)">Contato</p>
+      <h2>Brasília, <em>DF.</em></h2>
+      <p class="lead">Atendimento com hora marcada.</p>
+    </div>
+    <dl>
+      <div><dt>Endereço</dt><dd><span class="todo">a preencher</span></dd></div>
+      <div><dt>Horários</dt><dd id="hrs"></dd></div>
+      <div><dt>WhatsApp</dt><dd><a id="wlink" href="#" target="_blank" rel="noopener">(61) 99457-9168</a></dd></div>
+      <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/dandaravillena.estetica/" target="_blank" rel="noopener">@dandaravillena.estetica</a></dd></div>
+    </dl>
+  </div>
+</section>
+<footer><div class="wrap"><span>Dra. Dandara Villena · Enfermeira esteta</span><span>Textos em laranja: preencher antes de publicar.</span></div></footer>
+
+<div class="dock">
+  <div class="wrap">
+    <div class="s" id="dsum"><b>Agende sua avaliação</b>Procedimento, dia e horário</div>
+    <a class="btn" id="dbtn" href="#agendar">Agendar</a>
+  </div>
+</div>
+
+<script>
+{
+/* ===== CONFIGURAÇÃO: edite aqui ===== */
+const WHATS="5561994579168"; // número da bio do Instagram
+const SERVICOS=[
+ {n:"Botox",a:"Testa, glabela e olhos",d:"Suaviza linhas de expressão da testa, entre as sobrancelhas e pés de galinha, sem perder a expressão."},
+ {n:"Preenchimento labial",a:"Lábios",d:"Contorno, hidratação e volume na medida certa para o seu rosto."},
+ {n:"Rinomodelação",a:"Nariz",d:"Ajusta o perfil do nariz sem cirurgia, com ácido hialurônico."},
+ {n:"Mento",a:"Queixo",d:"Projeção e definição do queixo para equilibrar o perfil."},
+ {n:"Limpeza de pele",a:"Rosto",d:"Remoção de impurezas, extração e hidratação para uma pele renovada."},
+ {n:"PEIM",a:"Vasinhos nas pernas",d:"Tratamento dos vasinhos nas pernas por microinjeções."},
+ {n:"Avaliação",a:"Ainda em dúvida",d:"Uma conversa para entender o que combina com você."}
+];
+// Horários de EXEMPLO por dia da semana (0=domingo … 6=sábado). [] = fechado.
+const U=["09:00","10:00","11:00","14:00","15:00","16:00","17:00"];
+const AGENDA={0:[],1:U,2:U,3:U,4:U,5:U,6:["09:00","10:00","11:00","12:00"]};
+const DIAS_A_FRENTE=30;
+const FECHADO=["2026-12-24","2026-12-25","2026-12-31","2027-01-01"]; // feriados e folgas (AAAA-MM-DD)
+/* ==================================== */
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const WD=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"],WDL=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+const MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const today=new Date();today.setHours(0,0,0,0);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const fmt=d=>`${WDL[d.getDay()]}, ${d.getDate()} de ${MES[d.getMonth()]}`;
+const days=[];for(let i=0;i<DIAS_A_FRENTE;i++){const d=new Date(today);d.setDate(today.getDate()+i);days.push(d)}
+function slots(d){
+  if(FECHADO.includes(iso(d)))return[];
+  let t=AGENDA[d.getDay()]||[];
+  if(iso(d)===iso(new Date())){const n=new Date(),m=n.getHours()*60+n.getMinutes()+60;t=t.filter(h=>{const[a,b]=h.split(":");return a*60+ +b>=m})}
+  return t;
+}
+const st={s:null,d:null,t:null};
+
+function render(){
+  $("svcs").innerHTML=SERVICOS.map((s,i)=>`<button type="button" class="o" data-s="${i}" aria-pressed="${st.s===i}">${esc(s.n)}</button>`).join("");
+  const x=$("dates").scrollLeft;
+  $("dates").innerHTML=days.map((d,i)=>{const ok=slots(d).length>0;return`<button type="button" class="d" data-d="${i}" aria-pressed="${st.d===i}" aria-label="${fmt(d)}${ok?"":", sem horário"}" ${ok?"":"disabled"}><small>${i===0?"Hoje":WD[d.getDay()]}</small><b>${d.getDate()}</b></button>`}).join("");
+  $("dates").scrollLeft=x;
+  const vis=days[st.d??days.findIndex(d=>slots(d).length)]||today;
+  $("mes").textContent=MES[vis.getMonth()][0].toUpperCase()+MES[vis.getMonth()].slice(1);
+  if(st.d===null)$("times").innerHTML='<p class="muted">Escolha um dia para ver os horários.</p>';
+  else{const t=slots(days[st.d]);$("times").innerHTML=`<div class="times">${t.map(h=>`<button type="button" class="o" data-t="${h}" aria-pressed="${st.t===h}">${h}</button>`).join("")}</div>`}
+  dock();
+}
+
+function dock(){
+  const nome=$("nome").value.trim(),obs=$("obs").value.trim();
+  const s=st.s!==null?SERVICOS[st.s].n:null,d=st.d!==null?days[st.d]:null,t=st.t;
+  const b=$("dbtn");
+  const next=!s?"Escolha o procedimento":!d?"Escolha o dia":!t?"Escolha o horário":!nome?"Falta seu nome":"";
+  const line=[s,d&&`${WD[d.getDay()].toLowerCase()} ${d.getDate()}/${d.getMonth()+1}`,t].filter(Boolean).join(" · ");
+  $("dsum").innerHTML=line?`<b>${esc(line)}</b>${esc(next||"Pronto para enviar")}`:`<b>Agende sua avaliação</b>Procedimento, dia e horário`;
+  if(!next){
+    const msg=`Olá, Dandara! Vim pelo site e gostaria de agendar:\n\n• Procedimento: ${s}\n• Dia: ${fmt(d)}\n• Horário: ${t}\n• Nome: ${nome}`+(obs?`\n• Observação: ${obs}`:"")+`\n\nPode confirmar?`;
+    b.href=`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`;b.target="_blank";b.rel="noopener";b.textContent="Enviar no WhatsApp";b.className="btn wa";
+  }else{
+    b.href="#agendar";b.removeAttribute("target");b.textContent=line?"Continuar":"Agendar";b.className="btn";
+  }
+}
+$("dbtn").addEventListener("click",e=>{
+  if($("dbtn").target)return;
+  e.preventDefault();
+  const go=st.s===null?$("svcs"):st.d===null?$("dates"):!st.t?$("times"):$("nome");
+  go.scrollIntoView({block:"center"});if(go.id==="nome")go.focus({preventScroll:true});
+});
+$("svcs").addEventListener("click",e=>{const r=e.target.closest("[data-s]");if(!r)return;st.s=+r.dataset.s;render()});
+$("dates").addEventListener("click",e=>{const r=e.target.closest("[data-d]");if(!r||r.disabled)return;st.d=+r.dataset.d;st.t=null;render()});
+$("times").addEventListener("click",e=>{const r=e.target.closest("[data-t]");if(!r)return;st.t=r.dataset.t;render()});
+$("nome").addEventListener("input",dock);$("obs").addEventListener("input",dock);
+
+$("list").innerHTML=SERVICOS.slice(0,6).map((s,i)=>`<details class="item"><summary><h3>${esc(s.n)}</h3><span class="pm" aria-hidden="true"></span><span class="area">${esc(s.a)}</span></summary><div class="body"><p>${esc(s.d)}</p><div class="row"><span class="todo">Valor e duração a preencher</span><button type="button" data-pick="${i}">Agendar ${esc(s.n.toLowerCase())}</button></div></div></details>`).join("");
+$("list").addEventListener("click",e=>{const b=e.target.closest("[data-pick]");if(!b)return;st.s=+b.dataset.pick;render();$("agendar").scrollIntoView({block:"start"})});
+
+const fx=h=>h.length?`${+h[0].slice(0,2)}h–${+h[h.length-1].slice(0,2)+1}h`:"fechado";
+$("hrs").textContent=`Seg–sex ${fx(AGENDA[1])} · Sáb ${fx(AGENDA[6])}`;
+$("wlink").href=`https://wa.me/${WHATS}`;
+
+const nav=$("nav"),hero=document.querySelector(".hero");
+const onScroll=()=>nav.classList.toggle("solid",scrollY>hero.offsetHeight-80);
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+render();
+}
+</script>
+</body>
+</html>
